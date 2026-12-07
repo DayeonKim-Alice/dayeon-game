@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다연이의 범인 찾기 게임</title>
+<meta name="theme-color" content="#5A3B1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="범인 찾기">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 소리 켜기/끄기 -->
+  <button id="soundBtn" class="sound-btn" aria-label="음악 끄기">🔊</button>
+
+  <!-- 1. 시작 화면 -->
+  <section id="s-start" class="screen active">
+    <img class="start-img" src="assets/start.png" alt="다연이의 범인 찾기 게임">
+    <button class="btn btn-big start-btn" data-go="genre">게임 시작</button>
+  </section>
+
+  <!-- 2. 장르 선택 -->
+  <section id="s-genre" class="screen parchment">
+    <div class="paper-inner">
+      <h1 class="paper-title">장르를 선택하세요</h1>
+      <p class="paper-sub">( 버튼을 클릭하세요 )</p>
+      <div class="paper-line"></div>
+      <div id="genreGrid" class="genre-grid"></div>
+      <button class="btn btn-small" data-go="start">처음으로</button>
+    </div>
+  </section>
+
+  <!-- 3. 스토리 진행 -->
+  <section id="s-story" class="screen genre-bg">
+    <header class="top-bar">
+      <h1 id="storyTitle" class="genre-title"></h1>
+      <button class="btn btn-map" data-action="map">구조도 보기</button>
+    </header>
+    <article id="storyText" class="card scroll text"></article>
+    <footer class="bottom-bar">
+      <button class="btn" data-go="genre">장르 다시 고르기</button>
+      <button class="btn btn-primary" data-go="alibi">알리바이 확인하기</button>
+    </footer>
+  </section>
+
+  <!-- 4. 알리바이 + 단서 -->
+  <section id="s-alibi" class="screen light">
+    <h1 id="alibiTitle" class="alibi-title"></h1>
+    <div class="alibi-wrap">
+      <article id="alibiText" class="card scroll text grey"></article>
+      <aside class="side">
+        <h2 class="side-title">단서 선택</h2>
+        <div id="clueBtns" class="clue-btns"></div>
+        <div class="side-small">
+          <button class="btn" data-action="map">구조도 보기</button>
+          <button class="btn" data-go="story">스토리 다시 보기</button>
+        </div>
+        <button class="btn btn-accuse" data-go="pick">범인 지목하기</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5. 범인 지목 -->
+  <section id="s-pick" class="screen parchment">
+    <div class="paper-inner">
+      <h1 id="pickTitle" class="paper-title">범인은 누구일까요?</h1>
+      <p class="paper-sub">( 버튼을 클릭하세요 )</p>
+      <div class="paper-line"></div>
+      <div id="suspectGrid" class="suspect-grid"></div>
+      <button class="btn btn-small" data-go="alibi">← 단서 다시 보기</button>
+    </div>
+  </section>
+
+  <!-- 6. 정답 + 해설 -->
+  <section id="s-answer" class="screen beige">
+    <h1 id="answerHead" class="answer-head">정답입니다!</h1>
+    <p id="answerLine" class="answer-line"></p>
+    <h2 class="explain-title">사건 해설 · 경위</h2>
+    <article id="explainText" class="card scroll text"></article>
+    <footer class="bottom-bar">
+      <button class="btn" data-go="start">처음으로</button>
+      <button class="btn btn-primary" data-go="genre">다른 사건 보기</button>
+    </footer>
+  </section>
+
+  <!-- 7. 오답 -->
+  <section id="s-wrong" class="screen beige center">
+    <h1 class="wrong-head">아쉬워요, 오답이에요</h1>
+    <p id="wrongText" class="wrong-text"></p>
+    <div class="wrong-btns">
+      <button class="btn" data-go="pick">다시 지목하기</button>
+      <button class="btn" data-go="alibi">단서 다시 보기</button>
+      <button class="btn" data-action="reveal">정답 보기</button>
+    </div>
+  </section>
+
+  <!-- 단서 팝업 -->
+  <div id="clueModal" class="modal" hidden>
+    <div class="modal-box">
+      <h2 id="clueTitle" class="modal-title"></h2>
+      <div id="clueText" class="scroll text modal-text"></div>
+      <button class="btn" data-action="close">닫기</button>
+    </div>
+  </div>
+
+  <!-- 구조도 팝업 -->
+  <div id="mapModal" class="modal map-modal" hidden>
+    <div class="map-bar">
+      <span id="mapTitle"></span>
+      <div>
+        <button class="btn btn-icon" data-action="zoomOut" aria-label="축소">－</button>
+        <button class="btn btn-icon" data-action="zoomIn" aria-label="확대">＋</button>
+        <button class="btn" data-action="close">닫기</button>
+      </div>
+    </div>
+    <div id="mapScroll" class="map-scroll"><img id="mapImg" alt="사건 구조도"></div>
+  </div>
+
+  <audio id="music" loop preload="auto">
+    <source src="assets/music.ogg" type="audio/ogg">
+    <source src="assets/music.wav" type="audio/wav">
+  </audio>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
